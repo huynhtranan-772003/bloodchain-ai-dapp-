@@ -1,0 +1,68 @@
+<svg viewBox="0 0 750 450" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <style>
+      .actor { fill: #0f0f1c; stroke: #ff3b30; stroke-width: 2.5; }
+      .actor-sec { fill: #0f0f1c; stroke: #00c7be; stroke-width: 2.5; }
+      .box { fill: #09090f; stroke: rgba(255,255,255,0.08); stroke-width: 2; }
+      .ellipse { fill: rgba(20,20,38,0.7); stroke: rgba(0,199,190,0.5); stroke-width: 1.5; cursor: pointer; transition: all 0.3s; }
+      .ellipse:hover { stroke: #00c7be; fill: rgba(0,199,190,0.1); }
+      .label { fill: #f5f5f7; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; text-anchor: middle; }
+      .actor-label { fill: #a1a1aa; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; text-anchor: middle; }
+      .relation { stroke: rgba(255,255,255,0.25); stroke-dasharray: 4,4; stroke-width: 1.5; }
+      .relation-solid { stroke: rgba(255,255,255,0.35); stroke-width: 1.5; }
+      .title { fill: #00c7be; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 800; }
+    </style>
+    <rect width="100%" height="100%" fill="#080810"/>
+    
+    <rect x="180" y="40" width="390" height="370" rx="12" class="box" />
+    <text x="375" y="65" class="title" text-anchor="middle">BLOODCHAIN AI SYSTEM</text>
+
+    <g transform="translate(80, 200)">
+        <circle cx="0" cy="-25" r="12" class="actor" />
+        <line x1="0" y1="-13" x2="0" y2="20" class="actor" />
+        <line x1="-18" y1="2" x2="18" y2="2" class="actor" />
+        <line x1="0" y1="20" x2="-14" y2="45" class="actor" />
+        <line x1="0" y1="20" x2="14" y2="45" class="actor" />
+        <text x="0" y="65" class="actor-label">Medical Staff</text>
+    </g>
+
+    <g transform="translate(375, 115)">
+        <ellipse cx="0" cy="0" rx="140" ry="24" class="ellipse" />
+        <text x="0" y="4" class="label">UC1: Register &amp; Encrypt Donor</text>
+    </g>
+    <g transform="translate(375, 195)">
+        <ellipse cx="0" cy="0" rx="140" ry="24" class="ellipse" />
+        <text x="0" y="4" class="label">UC2: AI Agent Auto Screening</text>
+    </g>
+    <g transform="translate(375, 275)">
+        <ellipse cx="0" cy="0" rx="140" ry="24" class="ellipse" />
+        <text x="0" y="4" class="label">UC3: Digital Sign &amp; Write Ledger</text>
+    </g>
+    <g transform="translate(375, 355)">
+        <ellipse cx="0" cy="0" rx="140" ry="24" class="ellipse" />
+        <text x="0" y="4" class="label">UC4: Query &amp; Distribute Blood</text>
+    </g>
+
+    <g transform="translate(670, 150)">
+        <circle cx="0" cy="-20" r="10" class="actor-sec" />
+        <line x1="0" y1="-10" x2="0" y2="20" class="actor-sec" />
+        <line x1="-15" y1="5" x2="15" y2="5" class="actor-sec" />
+        <line x1="0" y1="20" x2="-12" y2="40" class="actor-sec" />
+        <line x1="0" y1="20" x2="12" y2="40" class="actor-sec" />
+        <text x="0" y="58" class="actor-label">AI Agent Core</text>
+    </g>
+
+    <g transform="translate(670, 310)">
+        <rect x="-20" y="-20" width="40" height="40" rx="6" fill="#0f0f1c" stroke="#00c7be" stroke-width="2" />
+        <text x="0" y="5" class="actor-label" font-size="10" fill="#00c7be">NODE</text>
+        <text x="0" y="38" class="actor-label">Blockchain</text>
+    </g>
+
+    <line x1="120" y1="200" x2="240" y2="125" class="relation-solid" />
+    <line x1="120" y1="200" x2="240" y2="195" class="relation-solid" />
+    <line x1="120" y1="200" x2="240" y2="270" class="relation-solid" />
+    <line x1="120" y1="200" x2="240" y2="345" class="relation-solid" />
+
+    <line x1="510" y1="195" x2="630" y2="150" class="relation" />
+    <line x1="510" y1="275" x2="630" y2="310" class="relation" />
+    <line x1="510" y1="355" x2="630" y2="310" class="relation" />
+</svg>

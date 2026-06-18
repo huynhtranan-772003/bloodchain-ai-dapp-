@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodChain AI — Secure Blood Donation Management & AI Screening System</title>
+    <meta name="description"
+        content="Information Portal and DApp for secure blood donation management combining automated AI Agent screening and immutable Blockchain ledger storage.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/portal.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <div id="app-shell">
+
+        <div class="landing-page" id="landing-page">
+            <header class="landing-header">
+                <a href="#" class="landing-logo">
+                    <div class="brand-icon"
+                        style="width:28px;height:28px;background:var(--color-primary);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-neon-red);">
+                        <svg viewBox="0 0 32 32" style="width:16px;height:16px;fill:#fff;">
+                            <path d="M16 2C16 2 6 14 6 20a10 10 0 0020 0c0-6-10-18-10-18z" />
+                        </svg>
+                    </div>
+                    <span>BloodChain<span>AI</span></span>
+                </a>
+                <nav class="landing-nav">
+                    <a href="#about" class="landing-nav-link">About Us</a>
+                    <a href="#lookup-guest" class="landing-nav-link">Blood Bag Lookup</a>
+                    <button class="btn btn-secondary" id="btn-login-medical"
+                        style="padding:8px 16px;font-size:0.8rem;border-radius:6px;border-color:var(--color-secondary);color:var(--color-secondary);">
+                        🔓 Portal Login
+                    </button>
+                </nav>
+            </header>
+
+            <main class="hero-section">
+                <div class="hero-grid">
+                    <div>
+                        <div class="hero-badge">
+                            <span class="dot"></span> 🩺 Hybrid Health System • AI &amp; Blockchain
+                        </div>
+                        <h1 class="hero-title">
+                            Immutable &amp; Secure<br>
+                            <span>Blood Donation</span><br>
+                            Management System
+                        </h1>
+                        <p class="hero-desc">
+                            A hybrid architectural framework integrating Artificial Intelligence (AI Agent) for
+                            automated donor health screening, combined with a decentralized ledger (Blockchain) to
+                            protect record integrity and enable transparent cold chain logistics tracking.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#lookup-guest" class="btn btn-primary">🔍 Lookup your blood bag</a>
+                            <button class="btn btn-secondary" id="btn-login-hospital">🏥 Hospital Portal</button>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="hero-stat-item">
+                                <span class="hero-stat-num">100%</span>
+                                <span class="hero-stat-lbl">Hashed & encrypted data</span>
+                            </div>
+                            <div class="hero-stat-item">
+                                <span class="hero-stat-num">&lt; 1 sec</span>
+                                <span class="hero-stat-lbl">AI response time</span>
+                            </div>
+                            <div class="hero-stat-item">
+                                <span class="hero-stat-num">0 fee</span>
+                                <span class="hero-stat-lbl">Ganache PoA network</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="hero-visual-card">
+                            <div class="visual-header">
+                                <span class="visual-title">⛓️ LOCAL LEDGER NODE</span>
+                                <span class="badge badge-success" style="font-size:0.6rem;">Connected</span>
+                            </div>
+                            <div class="visual-item">
+                                <span>Contract Address:</span>
+                                <span style="color:var(--color-secondary);font-size:0.75rem;">0x5B38...C4ba</span>
+                            </div>
+                            <div class="visual-item">
+                                <span>Consensus:</span>
+                                <span>Proof of Authority</span>
+                            </div>
+                            <div class="visual-item">
+                                <span>Chain Height:</span>
+                                <span id="landing-block-height"
+                                    style="font-weight:bold;color:var(--color-secondary);">Block #1</span>
+                            </div>
+
+                            <div
+                                style="margin-top:20px;padding:12px;background:rgba(255,255,255,0.02);border:1px dashed var(--border-light);border-radius:8px;">
+                                <div
+                                    style="font-size:0.7rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;margin-bottom:6px;">
+                                    Latest Block Transaction</div>
+                                <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);word-break:break-all;"
+                                    id="landing-latest-tx">
+                                    tx_hash: 0x98f23...aef3<br>
+                                    status: GENESIS_BLOCK_ONLINE
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <section class="features-section" id="lookup-guest"
+                style="border-top: 1px solid var(--border-light);background:rgba(255,255,255,0.01);">
+                <div class="lookup-container glass-card" style="max-width: 800px;">
+                    <div style="font-size:2rem;margin-bottom:12px;">🔍</div>
+                    <h2 style="margin-bottom:12px;">Transparent Lookup Portal for Donors</h2>
+                    <p style="font-size:0.9rem;margin-bottom:24px;">Enter your blood bag ID (e.g., BU-20240115) or
+                        transaction hash (Tx Hash) to perform on-chain cryptographic verification and track the supply
+                        chain timeline.</p>
+
+                    <div class="lookup-form-wrap" style="max-width: 650px;margin: 0 auto;">
+                        <input type="text" id="landing-lookup-input" class="form-input"
+                            placeholder="Enter blood bag ID or Tx Hash (e.g., BU-20240115)"
+                            style="font-size:1rem;padding:14px 18px;">
+                        <button type="button" class="btn btn-cyan" id="btn-landing-lookup"
+                            style="padding:14px 28px;">Lookup</button>
+                    </div>
+
+                    <div id="landing-lookup-result-wrap" style="text-align:left;margin-top:20px;">
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="portal-container" id="portal-container">
+
+            <aside class="sidebar">
+                <a href="#" class="sidebar-header">
+                    <div class="brand-icon"
+                        style="width:24px;height:24px;background:var(--color-primary);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                        <svg viewBox="0 0 32 32" style="width:14px;height:14px;fill:#fff;">
+                            <path d="M16 2C16 2 6 14 6 20a10 10 0 0020 0c0-6-10-18-10-18z" />
+                        </svg>
+                    </div>
+                    <span>BloodChain<span>AI</span></span>
+                </a>
+
+                <nav class="sidebar-menu">
+                    <button class="menu-item active" data-view="dashboard">
+                        <span class="menu-icon">📊</span>
+                        <span>System Overview</span>
+                    </button>
+                    <button class="menu-item" data-view="screening">
+                        <span class="menu-icon">🤖</span>
+                        <span>AI Screening Station</span>
+                    </button>
+                    <button class="menu-item" data-view="lookup">
+                        <span class="menu-icon">🔍</span>
+                        <span>Internal Lookup</span>
+                    </button>
+                    <button class="menu-item" data-view="inventory">
+                        <span class="menu-icon">🩸</span>
+                        <span>Inventory Management</span>
+                    </button>
+                    <button class="menu-item" data-view="blockchain">
+                        <span class="menu-icon">⛓️</span>
+                        <span>Blockchain Explorer</span>
+                    </button>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="network-status">
+                        <span class="dot"></span>
+                        <span>Ganache Node: Active</span>
+                    </div>
+                    <button class="btn btn-secondary" id="btn-logout"
+                        style="width:100%;padding:8px;font-size:0.8rem;gap:6px;border-color:rgba(255, 59, 48, 0.2);color:var(--color-primary);">
+                        🚪 Log Out
+                    </button>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <header class="main-header">
+                    <div class="header-title">
+                        <h2 id="view-title-text">System Dashboard (DApp Dashboard)</h2>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-search" id="btn-header-search">
+                            <span>🔍 Quick search...</span>
+                            <kbd>Ctrl+K</kbd>
+                        </button>
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <div style="text-align:right;">
+                                <div style="font-size:0.8rem;font-weight:600;">Dr. Harry</div>
+                                <div style="font-size:0.65rem;color:var(--text-secondary);text-transform:uppercase;">
+                                    Medical Staff</div>
+                            </div>
+                            <div
+                                style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid var(--border-light);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.9rem;color:var(--color-secondary);">
+                                H</div>
+                        </div>
+                    </div>
+                </header>
+
+                <section class="page-view active" id="dashboard-view">
+                    <div class="dashboard-grid">
+                        <div class="stat-card glass-card">
+                            <div class="stat-card-header">
+                                <span class="stat-card-title">Stored Volume</span>
+                                <div class="stat-card-icon icon-red">🩸</div>
+                            </div>
+                            <div>
+                                <div class="stat-card-value" id="available-liters-count">0 L</div>
+                                <div class="stat-card-desc">Total available blood volume</div>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-card-header">
+                                <span class="stat-card-title">Stored Blood Bags</span>
+                                <div class="stat-card-icon icon-cyan">📦</div>
+                            </div>
+                            <div>
+                                <div class="stat-card-value" id="total-units-count">0</div>
+                                <div class="stat-card-desc">Total blood units ready for distribution</div>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-card-header">
+                                <span class="stat-card-title">Registered Donors</span>
+                                <div class="stat-card-icon icon-green">👥</div>
+                            </div>
+                            <div>
+                                <div class="stat-card-value" id="active-donors-count">4</div>
+                                <div class="stat-card-desc">Anonymous records on Blockchain</div>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-card-header">
+                                <span class="stat-card-title">Ganache Blocks</span>
+                                <div class="stat-card-icon icon-purple">⛓️</div>
+                            </div>
+                            <div>
+                                <div class="stat-card-value" id="active-blocks-count">Active</div>
+                                <div class="stat-card-desc">Ganache Local RPC Network</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-subgrid">
+                        <div class="glass-card">
+                            <h3 style="margin-bottom:8px;">Available Blood Inventory Distribution</h3>
+                            <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:20px;">Actual stored
+                                volume by specific blood type (Liters).</p>
+
+                            <div class="blood-dist-chart">
+                                <div class="blood-dist-row">
+                                    <span class="blood-type-lbl">O+</span>
+                                    <div class="chart-bar-bg">
+                                        <div class="chart-bar-fill" id="chart-bar-opos"></div>
+                                    </div>
+                                    <span class="blood-type-val" id="chart-val-opos">0 L</span>
+                                </div>
+                                <div class="blood-dist-row">
+                                    <span class="blood-type-lbl">O-</span>
+                                    <div class="chart-bar-bg">
+                                        <div class="chart-bar-fill" id="chart-bar-oneg"></div>
+                                    </div>
+                                    <span class="blood-type-val" id="chart-val-oneg">0 L</span>
+                                </div>
+                                <div class="blood-dist-row">
+                                    <span class="blood-type-lbl">A+</span>
+                                    <div class="chart-bar-bg">
+                                        <div class="chart-bar-fill cyan" id="chart-bar-apos"></div>
+                                    </div>
+                                    <span class="blood-type-val" id="chart-val-apos">0 L</span>
+                                </div>
+                                <div class="blood-dist-row">
+                                    <span class="blood-type-lbl">A-</span>
+                                    <div class="chart-bar-bg">
+                                        <div class="chart-bar-fill cyan" id="chart-bar-aneg"></div>
+                                    </div>
+                                    <span class="blood-type-val" id="chart-val-aneg">0 L</span>
+                                </div>
+                                <div class="blood-dist-row">
+                                    <span class="blood-type-lbl">B+</span>
+                                    <div class="chart-bar-bg">
+                                        <div class="chart-bar-fill purple" id="chart-bar-bpos"></div>
+                                    </div>
+                                    <span class="blood-type-val" id="chart-val-bpos">0 L</span>
+                                </div>
+                                <div class="blood-dist-row">
+                                    <span class="blood-type-lbl">B-</span>
+                                    <div class="chart-bar-bg">
+                                        <div class="chart-bar-fill purple" id="chart-bar-bneg"></div>
+                                    </div>
+                                    <span class="blood-type-val" id="chart-val-bneg">0 L</span>
+                                </div>
+                                <div class="blood-dist-row">
+                                    <span class="blood-type-lbl">AB+</span>
+                                    <div class="chart-bar-bg">
+                                        <div class="chart-bar-fill green" id="chart-bar-abpos"></div>
+                                    </div>
+                                    <span class="blood-type-val" id="chart-val-abpos">0 L</span>
+                                </div>
+                                <div class="blood-dist-row">
+                                    <span class="blood-type-lbl">AB-</span>
+                                    <div class="chart-bar-bg">
+                                        <div class="chart-bar-fill green" id="chart-bar-abneg"></div>
+                                    </div>
+                                    <span class="blood-type-val" id="chart-val-abneg">0 L</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <h3 style="margin-bottom:12px;">Blockchain Medical System</h3>
+                            <p style="font-size:0.85rem;line-height:1.6;margin-bottom:16px;">The medical administration
+                                subsystem utilizes a decentralized consensus mechanism **Proof of Authority (PoA)** on
+                                the local Ethereum client to ensure:</p>
+                            <ul
+                                style="padding-left:20px;font-size:0.82rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:10px;">
+                                <li><strong>Data Security:</strong> Automatic SHA-256 hashing of National ID, Full Name,
+                                    and Blood Type.</li>
+                                <li><strong>Immutability:</strong> Once recorded on the chain, blood donation logs
+                                    cannot be edited or deleted by anyone.</li>
+                                <li><strong>End-to-End Tracking:</strong> Transparent logistics of the blood bag supply
+                                    chain for patients.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="page-view" id="screening-view">
+                    <div class="glass-card" style="margin-bottom: 24px; padding: 20px;">
+                        <h4
+                            style="margin-bottom: 12px; color: var(--color-secondary); font-size: 0.85rem; font-family: var(--font-mono);">
+                            🧪 QUICK TEST CASE SCENARIOS:</h4>
+                        <div class="test-case-buttons" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <button type="button" class="btn btn-secondary test-case-btn" data-tc="1"
+                                style="padding: 8px 14px; font-size: 0.78rem; border-radius: 6px;">Case 1: Eligible
+                                (O+)</button>
+                            <button type="button" class="btn btn-secondary test-case-btn" data-tc="2"
+                                style="padding: 8px 14px; font-size: 0.78rem; border-radius: 6px;">Case 2: Underage
+                                (17yo)</button>
+                            <button type="button" class="btn btn-secondary test-case-btn" data-tc="3"
+                                style="padding: 8px 14px; font-size: 0.78rem; border-radius: 6px;">Case 3: Underweight
+                                (42kg)</button>
+                            <button type="button" class="btn btn-secondary test-case-btn" data-tc="4"
+                                style="padding: 8px 14px; font-size: 0.78rem; border-radius: 6px;">Case 4: High BP
+                                (185/105)</button>
+                            <button type="button" class="btn btn-secondary test-case-btn" data-tc="5"
+                                style="padding: 8px 14px; font-size: 0.78rem; border-radius: 6px;">Case 5: Low BP
+                                (85/55)</button>
+                            <button type="button" class="btn btn-secondary test-case-btn" data-tc="6"
+                                style="padding: 8px 14px; font-size: 0.78rem; border-radius: 6px;">Case 6: Gap Too
+                                Short</button>
+                            <button type="button" class="btn btn-secondary test-case-btn" data-tc="7"
+                                style="padding: 8px 14px; font-size: 0.78rem; border-radius: 6px;">Case 7: Borderline
+                                BP</button>
+                            <button type="button" class="btn btn-secondary test-case-btn" data-tc="8"
+                                style="padding: 8px 14px; font-size: 0.78rem; border-radius: 6px;">Case 8: Older
+                                Eligible</button>
+                        </div>
+                    </div>
+
+                    <div class="medical-grid">
+                        <form class="glass-card" id="screening-form">
+                            <h3 style="margin-bottom: 20px;">📋 Enter Donor Biological Metrics</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label" for="screen-cccd">National Identification Number
+                                        (ID)</label>
+                                    <input type="text" id="screen-cccd" class="form-input" placeholder="030095817294"
+                                        oninvalid="this.setCustomValidity('Please fill out this field.')"
+                                        oninput="this.setCustomValidity('')" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="screen-name">Full Name</label>
+                                    <input type="text" id="screen-name" class="form-input" placeholder="Nguyễn Văn A"
+                                        oninvalid="this.setCustomValidity('Please fill out this field.')"
+                                        oninput="this.setCustomValidity('')" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="screen-age">Age (years)</label>
+                                    <input type="number" id="screen-age" class="form-input" min="1" max="120" value="25"
+                                        oninvalid="this.setCustomValidity('Please fill out this field.')"
+                                        oninput="this.setCustomValidity('')" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="screen-weight">Weight (kg)</label>
+                                    <input type="number" id="screen-weight" class="form-input" min="20" max="250"
+                                        value="60" oninvalid="this.setCustomValidity('Please fill out this field.')"
+                                        oninput="this.setCustomValidity('')" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="screen-blood">Blood Type</label>
+                                    <select id="screen-blood" class="form-select">
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="screen-volume">Donation Volume (ml)</label>
+                                    <select id="screen-volume" class="form-select">
+                                        <option value="250">250 ml</option>
+                                        <option value="350" selected>350 ml</option>
+                                        <option value="450">450 ml</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="screen-systolic">Systolic Blood Pressure
+                                        (mmHg)</label>
+                                    <input type="number" id="screen-systolic" class="form-input" value="120"
+                                        oninvalid="this.setCustomValidity('Please fill out this field.')"
+                                        oninput="this.setCustomValidity('')" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="screen-diastolic">Diastolic Blood Pressure
+                                        (mmHg)</label>
+                                    <input type="number" id="screen-diastolic" class="form-input" value="80"
+                                        oninvalid="this.setCustomValidity('Please fill out this field.')"
+                                        oninput="this.setCustomValidity('')" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="screen-hemoglobin">Hemoglobin Concentration
+                                        (g/L)</label>
+                                    <input type="number" id="screen-hemoglobin" class="form-input" value="135"
+                                        oninvalid="this.setCustomValidity('Please fill out this field.')"
+                                        oninput="this.setCustomValidity('')" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="screen-temp">Measured Body Temp (°C)</label>
+                                    <input type="number" id="screen-temp" class="form-input" step="0.1" value="36.5"
+                                        oninvalid="this.setCustomValidity('Please fill out this field.')"
+                                        oninput="this.setCustomValidity('')" required>
+                                </div>
+                                <div class="form-group form-grid-full">
+                                    <label class="form-label" for="screen-last-donation">Interval Since Last Donation
+                                        (days)</label>
+                                    <input type="number" id="screen-last-donation" class="form-input" value="95"
+                                        oninvalid="this.setCustomValidity('Please fill out this field.')"
+                                        oninput="this.setCustomValidity('')" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-cyan" style="width:100%;margin-top:20px;padding:14px;">
+                                🧠 Trigger AI Agent Screening
+                            </button>
+                        </form>
+
+                        <div class="glass-card screening-result-box">
+                            <div class="screening-result-placeholder" id="screening-result-placeholder">
+                                <div style="font-size:3rem;margin-bottom:16px;">🤖</div>
+                                <h3>Medical Assessment Results</h3>
+                                <p
+                                    style="font-size:0.85rem;color:var(--text-secondary);max-width:280px;margin-top:8px;">
+                                    Enter metrics and click the button to run the AI Agent evaluation algorithm.</p>
+                            </div>
+
+                            <div class="result-content-wrap" id="screening-result-content" style="display:none;">
+                                <div class="score-ring-wrapper" style="margin: 0 auto 16px;">
+                                    <svg class="score-ring-svg">
+                                        <circle class="score-ring-bg" cx="70" cy="70" r="65"></circle>
+                                        <circle class="score-ring-fill" id="score-ring-fill" cx="70" cy="70" r="65">
+                                        </circle>
+                                    </svg>
+                                    <div class="score-ring-text-container">
+                                        <span class="score-ring-val" id="score-value">0</span>
+                                        <span class="score-ring-lbl">AI Score</span>
+                                    </div>
+                                </div>
+
+                                <h3 class="result-status-title" id="result-status-title">Kết luận</h3>
+
+                                <div class="result-details-list" id="result-details-box">
+                                </div>
+
+                                <div class="result-warning-list" id="result-warnings-wrap">
+                                </div>
+
+                                <div id="screening-action-wrap" style="width:100%;margin-top:10px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="page-view" id="lookup-view">
+                    <div class="lookup-container glass-card">
+                        <div style="font-size:2rem;margin-bottom:12px;">🔍</div>
+                        <h2 style="margin-bottom:8px;">Transparent On-Chain Verification</h2>
+                        <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:24px;">Enter Blood Bag ID
+                            or Transaction Hash (Tx Hash) to track the cold chain logistics and decrypt the information.
+                        </p>
+
+                        <div class="lookup-form-wrap">
+                            <input type="text" id="lookup-input" class="form-input"
+                                placeholder="Example: BU-38294719 or Tx Hash...">
+                            <button type="button" class="btn btn-cyan" id="btn-lookup"
+                                style="white-space:nowrap;padding:12px 28px;">Trace</button>
+                        </div>
+                    </div>
+
+                    <div id="lookup-result-wrap" style="max-width:800px;margin:0 auto;">
+                    </div>
+                </section>
+
+                <section class="page-view" id="inventory-view">
+                    <div class="glass-card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                            <div>
+                                <h3 style="margin-bottom:4px;">Stored Blood Bags Inventory</h3>
+                                <p style="font-size:0.82rem;color:var(--text-secondary);">Manage cold chain storage and
+                                    distribution logistics of blood bags to affiliated hospitals.</p>
+                            </div>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Blood Bag ID</th>
+                                        <th>Blood Type</th>
+                                        <th>Volume</th>
+                                        <th>Status</th>
+                                        <th>Current Location</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-table-body">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="page-view" id="blockchain-view">
+                    <div class="glass-card" style="margin-bottom:24px;padding:24px;">
+                        <div
+                            style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+                            <div>
+                                <h3 style="margin-bottom:4px;">Immutable Transaction Blocks (Ledger)</h3>
+                                <p style="font-size:0.82rem;color:var(--text-secondary);">Simulated chain of blocks
+                                    connected via SHA-256 hashes from the local Ganache Node.</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-cyan" id="btn-verify-chain"
+                                    style="padding:10px 20px;font-size:0.82rem;">
+                                    🔍 Ledger Chain Integrity Validation
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="chain-validation-status" style="margin-top:16px;display:none;">
+                        </div>
+                    </div>
+
+                    <div id="explorer-blocks-list">
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="search-overlay" id="search-overlay">
+        <button class="search-close" id="btn-search-close">&times;</button>
+        <div class="search-container">
+            <div class="search-input-wrapper">
+                <span class="search-icon-inside">🔍</span>
+                <input type="text" class="search-input" id="search-input"
+                    placeholder="Search blocks, blood bags, transactions, features... (Ctrl+K)">
+            </div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <script src="js/particles.js"></script>
+    <script src="js/blockchain-sim.js"></script>
+    <script src="js/ai-agent.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/portal.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+<svg viewBox="0 0 750 450" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <style>
+      .box { fill: #0f0f1c; stroke: rgba(255,255,255,0.08); stroke-width: 1.5; }
+      .process { fill: rgba(20,20,38,0.7); stroke: #00c7be; stroke-width: 2.5; }
+      .datastore { fill: #0f0f1c; stroke: #ff9f0a; stroke-width: 2; }
+      .arrow { stroke: #ff3b30; stroke-width: 1.5; fill: #ff3b30; }
+      .arrow-sec { stroke: #00c7be; stroke-width: 1.5; fill: #00c7be; }
+      .text-node { fill: #f5f5f7; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; text-anchor: middle; }
+      .text-label { fill: #a1a1aa; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; text-anchor: middle; }
+      .title { fill: #00c7be; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 800; }
+    </style>
+    <!-- Background grid -->
+    <rect width="100%" height="100%" fill="#080810"/>
+    
+    <!-- Title -->
+    <text x="375" y="40" class="title" text-anchor="middle">DATA FLOW DIAGRAM (DFD LEVEL 1) — HYBRID AI-BLOCKCHAIN SYSTEM</text>
+
+    <!-- Entity: Donor -->
+    <rect x="30" y="150" width="120" height="60" rx="8" class="box" />
+    <text x="90" y="185" class="text-node">Blood Donor</text>
+
+    <!-- Process: Register & Screen -->
+    <circle cx="375" cy="120" r="45" class="process" />
+    <text x="375" y="117" class="text-node" font-size="11">P1.0</text>
+    <text x="375" y="132" class="text-node" font-size="11">Screening &amp; Registration</text>
+
+    <!-- Process: Supply Chain -->
+    <circle cx="375" cy="300" r="45" class="process" />
+    <text x="375" y="297" class="text-node" font-size="11">P2.0</text>
+    <text x="375" y="312" class="text-node" font-size="11">Logistics Management</text>
+
+    <!-- Entity: Hospital -->
+    <rect x="30" y="270" width="120" height="60" rx="8" class="box" />
+    <text x="90" y="305" class="text-node">Hospital</text>
+
+    <!-- Data Store: Blockchain Ledger -->
+    <path d="M600,190 C600,180 700,180 700,190 L700,240 C700,250 600,250 600,240 Z" class="datastore" />
+    <ellipse cx="650" cy="190" rx="50" ry="10" class="datastore" />
+    <text x="650" y="225" class="text-node" fill="#ff9f0a">D1: Blockchain</text>
+
+    <!-- Flows -->
+    <!-- Donor to P1.0 -->
+    <line x1="150" y1="160" x2="330" y2="125" class="arrow" marker-end="url(#arrow-head)" />
+    <text x="220" y="135" class="text-label" font-size="10">Biological Metrics</text>
+
+    <!-- P1.0 to Donor -->
+    <line x1="330" y1="135" x2="150" y2="175" class="arrow" stroke-dasharray="4,4" marker-end="url(#arrow-head)" />
+    <text x="240" y="168" class="text-label" font-size="10" fill="#ff9f0a">Screening Result / Slip</text>
+
+    <!-- P1.0 to Blockchain -->
+    <line x1="420" y1="125" x2="610" y2="185" class="arrow-sec" marker-end="url(#arrow-sec-head)" />
+    <text x="530" y="145" class="text-label" font-size="10">Create blood bag on-chain</text>
+
+    <!-- Hospital to P2.0 -->
+    <line x1="150" y1="300" x2="330" y2="300" class="arrow" marker-end="url(#arrow-head)" />
+    <text x="240" y="292" class="text-label" font-size="10">Request transfer ownership</text>
+
+    <!-- P2.0 to Blockchain -->
+    <line x1="420" y1="300" x2="605" y2="245" class="arrow-sec" marker-end="url(#arrow-sec-head)" />
+    <text x="520" y="285" class="text-label" font-size="10">Update Owner / Status</text>
+
+    <!-- Blockchain to P2.0 -->
+    <line x1="600" y1="235" x2="415" y2="288" class="arrow-sec" stroke-dasharray="4,4" marker-end="url(#arrow-sec-head)" />
+    <text x="500" y="250" class="text-label" font-size="10" fill="#ff9f0a">Read blood bag details</text>
+
+    <defs>
+      <marker id="arrow-head" markerWidth="10" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#ff3b30" />
+      </marker>
+      <marker id="arrow-sec-head" markerWidth="10" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#00c7be" />
+      </marker>
+    </defs>
+</svg>

@@ -1,0 +1,180 @@
+@media (max-width: 1024px) {
+    /* Landing page adjustments */
+    .landing-header {
+        padding: 20px 32px;
+    }
+    .hero-section {
+        padding: 120px 32px 60px;
+    }
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    .hero-desc {
+        margin: 0 auto 32px;
+    }
+    .hero-actions {
+        justify-content: center;
+    }
+    .hero-stats {
+        justify-content: center;
+        margin-top: 40px;
+    }
+    .hero-visual-card {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+    .features-section {
+        padding: 60px 32px;
+    }
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* Portal Layout adjustments */
+    .portal-container {
+        grid-template-columns: 80px 1fr;
+    }
+    .sidebar {
+        padding: 24px 10px;
+        align-items: center;
+    }
+    .sidebar-header span {
+        display: none;
+    }
+    .sidebar-header {
+        margin-bottom: 32px;
+        justify-content: center;
+        padding-left: 0;
+    }
+    .menu-item {
+        padding: 12px;
+        justify-content: center;
+    }
+    .menu-item span:not(.menu-icon) {
+        display: none;
+    }
+    .network-status span {
+        display: none;
+    }
+    .network-status {
+        justify-content: center;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .dashboard-subgrid {
+        grid-template-columns: 1fr;
+    }
+    .medical-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .portal-container {
+        grid-template-columns: 1fr;
+        padding-top: 60px; 
+    }
+    
+    .sidebar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 0;
+        border-right: none;
+        border-top: 1px solid var(--border-light);
+        background: rgba(15, 15, 28, 0.95);
+        backdrop-filter: var(--backdrop-blur);
+        z-index: 1000;
+    }
+    .sidebar-header {
+        display: none;
+    }
+    .sidebar-menu {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-around;
+        gap: 0;
+    }
+    .menu-item {
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px;
+        height: 100%;
+        border-radius: 0;
+        border: none !important;
+        background: none !important;
+        align-items: center;
+        justify-content: center;
+    }
+    .menu-item.active {
+        color: var(--color-secondary);
+    }
+    .menu-item.active .menu-icon {
+        color: var(--color-secondary);
+    }
+    
+    .menu-item span:not(.menu-icon) {
+        display: none !important;
+    }
+    
+    .sidebar-footer {
+        display: none;
+    }
+    
+    .main-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        padding: 0 20px;
+        background: rgba(8, 8, 16, 0.9);
+        z-index: 999;
+    }
+    .main-content {
+        height: auto;
+        overflow-y: visible;
+    }
+    
+    .page-view {
+        padding: 24px 16px 80px; 
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .form-grid-full {
+        grid-column: span 1;
+    }
+    
+    .lookup-form-wrap {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .lookup-form-wrap button {
+        width: 100%;
+    }
+    
+    .exp-block-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    .exp-tx-grid {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+}
